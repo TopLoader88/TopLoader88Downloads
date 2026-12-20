@@ -7,9 +7,9 @@ published separately on the `gh-pages` branch.
 
 **[Open the clean app download page](https://toploader88.github.io/TopLoader88Downloads/)**.
 
-## StockForge v1.9.2 - food inventory
+## StockForge v1.9.3 - food inventory
 
-[Download StockForge v1.9.2 Android APK](https://github.com/TopLoader88/ToolsPlease/releases/download/stockforge-v1.9.2-local/StockForge-v1.9.2-local-android.apk)
+[Download StockForge v1.9.3 Android APK](https://github.com/TopLoader88/ToolsPlease/releases/download/stockforge-v1.9.3-local/StockForge-v1.9.3-local-android.apk)
 
 Android 7+ local preview. Track food, storage locations, expiration dates and shopping lists offline. Share and import text, or pair via private GitHub snapshots using device keys (Android 8+). Review handwritten imports before saving. Back up your inventory and install updates without uninstalling.
 
