@@ -27,16 +27,16 @@ Open the file on your phone, allow "Install unknown apps" if prompted, then inst
 Unzip anywhere, then run **PodWatch.exe**. (Windows SmartScreen may warn on a new
 unsigned app - click "More info" then "Run anyway".)
 
-## ATEM Patch - audio routing for ATEM Constellation
+## ATEM Patch - audio and video routing for ATEM Constellation
 
-Windows app for the ATEM 1 M/E Constellation HD. See where every audio output is
-routed, correct routes from the Routing or Mixer view, compare against saved
-reference maps and use the Fairlight mixer. Connects directly to the switcher.
+Windows app for the ATEM 1 M/E Constellation HD. View and change audio and video
+AUX routing, compare saved video states, recall presets with one click, and use
+the Fairlight mixer. Video recalls never change audio. Connects directly to the switcher.
 
 **Windows PC**
-[Download for Windows (.zip)](https://github.com/TopLoader88/TopLoader88Downloads/releases/download/atempatch-v1.1.0/AtemPatch-1.1.0-Windows.zip)
+[Download ATEM Patch 1.2.0 for Windows (.zip)](https://github.com/TopLoader88/TopLoader88Downloads/releases/download/atempatch-v1.2.0/AtemPatch-1.2.0-Windows.zip)
 Nothing else to install: it includes its own Node.js. Extract the whole ZIP, then run **Start-ATEM-Patch.cmd**
-and enter the ATEM's IP address. Needs 64-bit Windows 10 or 11; Windows may warn that the app is unsigned (**More info** > **Run anyway**). [Release notes](https://github.com/TopLoader88/TopLoader88Downloads/releases/tag/atempatch-v1.1.0).
+and enter the ATEM's IP address. Needs 64-bit Windows 10 or 11; Windows may warn that the app is unsigned (**More info** > **Run anyway**). [Release notes](https://github.com/TopLoader88/TopLoader88Downloads/releases/tag/atempatch-v1.2.0).
 
 ## Local Teleprompter - offline voice-following scripts
 
