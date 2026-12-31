@@ -7,11 +7,11 @@ published separately on the `gh-pages` branch.
 
 **[Open the clean app download page](https://toploader88.github.io/TopLoader88Downloads/)**.
 
-## StockForge v1.11.0 - food inventory
+## StockForge v1.12.0 - food inventory
 
-[Download StockForge v1.11.0 Android APK](https://github.com/TopLoader88/ToolsPlease/releases/download/stockforge-v1.11.0-local/StockForge-v1.11.0-local-android.apk)
+[Download StockForge v1.12.0 Android APK](https://github.com/TopLoader88/ToolsPlease/releases/download/stockforge-v1.12.0-local/StockForge-v1.12.0-local-android.apk)
 
-Android 7+ local preview. Track food, locations, expirations, recipes and weekly meal plans offline. Update both phones before using Sync Now to combine changes. Share and import text, or pair via private GitHub snapshots using device keys (Android 8+). Review handwritten imports before saving. Back up your inventory and install updates without uninstalling.
+Android 7+ local preview. Track food, locations, expirations, recipes and weekly meal plans offline. Build 23 adds printed date scanning, reminders, dinner ideas, reviewed restocking and shopping by store. Update both phones before using Sync Now to combine changes. Share and import text, or pair via private GitHub snapshots using device keys (Android 8+). Review handwritten imports before saving. Back up your inventory and install updates without uninstalling.
 
 ## PodWatch - live whale & orca tracking
 
