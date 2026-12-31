@@ -53,7 +53,7 @@ context around duplicate lines and common retake/start-over hints. With recovery
 on, voice mode keeps listening at the end until Pause; phones still pause when
 locked/backgrounded. Ambiguous duplicate lines need a little more spoken context.
 
-**New in desktop/browser 1.5.0**
+**New in desktop/browser 1.5.1**
 
 - **Visible local-save status:** Pending, Saving, Saved or an explicit failure.
   Retry saves or download the visible draft if storage is full.
@@ -65,6 +65,8 @@ locked/backgrounded. Ambiguous duplicate lines need a little more spoken context
   Local display windows keep working normally.
 - **Find in script:** literal word/phrase search, optional case matching,
   Previous/Next highlights and an explicit Pause and jump button.
+- **Clean shutdown:** quitting the desktop app closes unfinished HTTP requests
+  rather than waiting indefinitely for a browser transfer.
 
 Includes full-library backup/restore, safe older-reply reconciliation, review
 comments, bookmarks/stage cues, rehearsal timing/pace and library archive/Trash.
@@ -107,12 +109,12 @@ Android System WebView (109+). There is no App Store/iPhone IPA download;
 iPhone uses the Home Screen browser app above.
 
 **Windows PC**
-[Download the Windows x64 app (.exe)](https://github.com/TopLoader88/TopLoader88Downloads/releases/download/teleprompter-v1.5.0/LocalTeleprompter-1.5.0-Windows-x64.exe)
+[Download the Windows x64 app (.exe)](https://github.com/TopLoader88/TopLoader88Downloads/releases/download/teleprompter-v1.5.1/LocalTeleprompter-1.5.1-Windows-x64.exe)
 Run the EXE. No Node installation or terminal window is needed.
 
 **Mac**
-[Download for Apple Silicon (.dmg)](https://github.com/TopLoader88/TopLoader88Downloads/releases/download/teleprompter-v1.5.0/LocalTeleprompter-1.5.0-Mac-arm64.dmg)
-or [Download for Intel (.dmg)](https://github.com/TopLoader88/TopLoader88Downloads/releases/download/teleprompter-v1.5.0/LocalTeleprompter-1.5.0-Mac-x64.dmg).
+[Download for Apple Silicon (.dmg)](https://github.com/TopLoader88/TopLoader88Downloads/releases/download/teleprompter-v1.5.1/LocalTeleprompter-1.5.1-Mac-arm64.dmg)
+or [Download for Intel (.dmg)](https://github.com/TopLoader88/TopLoader88Downloads/releases/download/teleprompter-v1.5.1/LocalTeleprompter-1.5.1-Mac-x64.dmg).
 Open the DMG, drag **Local Teleprompter** to **Applications**, then open it.
 
 Desktop downloads are not developer-signed or notarized; the Android APK uses a
@@ -120,7 +122,7 @@ dedicated test-signing key, not Google Play production signing. Application file
 inside the app, not supplied as loose JavaScript or a source checkout.
 Quit the previous desktop version and any older teleprompter server using port 8090
 before opening a new download.
-[Desktop/browser 1.5.0 release notes](https://github.com/TopLoader88/TopLoader88Downloads/releases/tag/teleprompter-v1.5.0).
+[Desktop/browser 1.5.1 release notes](https://github.com/TopLoader88/TopLoader88Downloads/releases/tag/teleprompter-v1.5.1).
 
 ---
 
