@@ -19,6 +19,14 @@ fflate
 https://github.com/101arrowz/fflate
 MIT License. See fflate-MIT.txt.
 
+jsdiff
+https://github.com/kpdecker/jsdiff
+BSD-3-Clause License. See diff-BSD.txt.
+
+qrcode-generator 2.0.4
+https://github.com/kazuhikoarase/qrcode-generator
+MIT License. See qrcode-MIT.txt.
+
 UUID, included by Vosk-browser
 https://github.com/uuidjs/uuid
 MIT License. See uuid-MIT.txt.

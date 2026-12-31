@@ -12,6 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111519">
   <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
   <title>Local Teleprompter</title>
   <link rel="icon" href="./icon-192.png">
   <link rel="stylesheet" href="./app.css">
@@ -20,9 +21,50 @@
   <a class="skip-link" href="#controls">Skip to controls</a>
   <header class="app-header">
     <div><h1>Local Teleprompter</h1><p>Your script. Your pace. No cloud required.</p></div>
-    <div class="header-actions"><span id="connection" class="badge">Connecting...</span><button id="read-device" class="primary" hidden>Read on this device</button><a id="device-edit" class="button secondary" href="#editor-panel" hidden>Edit script</a><a id="device-settings" class="button secondary" href="#settings-panel" hidden>Settings</a><a id="open-display" class="button secondary" href="./display.html" target="teleprompter-display">Open display</a></div>
+    <div class="header-actions"><span id="connection" class="badge">Connecting...</span><button id="read-device" class="primary" hidden>Read on this device</button><a id="device-edit" class="button secondary" href="#editor-panel" hidden>Edit script</a><a id="device-settings" class="button secondary" href="#settings-panel" hidden>Settings</a><button id="share-client" hidden>Send client link</button><a id="open-display" class="button secondary" href="./display.html" target="teleprompter-display">Open display</a></div>
   </header>
   <main id="controls" tabindex="-1">
+    <details id="script-library" class="script-library">
+      <summary>Scripts &amp; history</summary>
+      <div class="library-fields">
+        <label>Script name<input id="script-title" type="text" maxlength="120" value="Untitled script"></label>
+        <label>Folder<input id="script-folder" type="text" maxlength="80" placeholder="Optional folder name"></label>
+      </div>
+      <div class="row"><button id="save-library-script">Save draft</button><button id="new-library-script">New script</button><button id="duplicate-library-script">Save as copy</button><button id="undo-script-change" disabled>Undo last script change</button></div>
+      <label for="library-folder-filter">Folder filter</label><select id="library-folder-filter"><option value="">All folders</option></select>
+      <label for="saved-scripts">Saved scripts</label><select id="saved-scripts"></select><button id="open-saved-script">Open saved script</button>
+      <label for="script-history">Recovery versions for this script</label><select id="script-history"></select><button id="restore-script-version" disabled>Restore selected version</button>
+      <details><summary>Sent client copies</summary><ul id="sent-script-copies"></ul></details>
+      <p id="library-status" class="hint" role="status">Opening local script library...</p>
+      <p class="hint">A recovery version is saved before replacing a script, applying reviewed edits or restoring a version. History stays on this device; clearing site/app data removes it. Download script files for external backups. Storage errors are shown, never silently pruned.</p>
+    </details>
+    <details id="script-sharing" class="script-sharing">
+      <summary>Share script &amp; review returned edits</summary>
+      <p>Send an independently editable copy. No account, connection service or live host is needed. The recipient can edit and use Send edits back to prepare a reply for your chosen message or email app.</p>
+      <label for="client-copy-label">Client/copy label (saved locally)</label><input id="client-copy-label" type="text" maxlength="120" placeholder="For example: Client A - first review">
+      <div class="row"><button id="create-script-link" class="primary">Create editable link</button><button id="copy-script-link" disabled>Copy link</button><button id="share-script-link" disabled hidden>Share link...</button><button id="show-script-qr" disabled>Show QR code</button><button id="download-shared-script" disabled>Download script file</button></div>
+      <label for="script-share-link" class="hint">Prepared link (anyone with the complete link can read the script)</label>
+      <input id="script-share-link" type="text" readonly autocomplete="off" spellcheck="false">
+      <p id="script-sharing-status" class="hint" role="status">The current editor draft and display settings are included. Preparing a copy pauses reading.</p>
+      <p id="script-qr-hint" class="hint"></p>
+      <figure id="script-qr-panel" hidden><canvas id="script-qr" role="img" aria-label="QR code for the prepared editable script link"></canvas><figcaption>Scan using your phone's camera, then open the preloaded browser script.</figcaption></figure>
+      <p class="hint">The script travels inside the link, not to a script-storage server. Your messaging provider can see the link: send it privately. Copies cannot be revoked and later edits do not sync automatically. Long links may be truncated; use the script file for large documents.</p>
+      <label for="returned-script-link">Received script or returned-edit link</label>
+      <textarea id="returned-script-link" rows="2" autocomplete="off" spellcheck="false" placeholder="Paste the full link here"></textarea>
+      <div class="row"><button id="review-returned-edits">Open link / review edits</button><label class="button secondary" for="import-shared-script">Open script file</label><input id="import-shared-script" type="file" accept=".teleprompter" hidden></div>
+      <p id="returned-edits-status" class="hint" role="status">Each sent copy is tracked independently. Returned edits must match their saved version. Nothing is applied without your approval.</p>
+      <section id="script-review" hidden aria-label="Review received script">
+        <p id="changed-settings" class="hint"></p>
+        <label class="review-option"><input id="review-wording-only" type="checkbox">Wording only - keep my fonts, size and reading settings</label>
+        <p class="hint">Added words are underlined in green; deleted words are struck through in red. Uncheck any paragraph change you do not want.</p>
+        <div id="paragraph-changes"></div>
+        <details><summary>Full scripts for reference</summary><div class="script-review-grid">
+          <label>Current script<textarea id="current-script-review" rows="7" readonly spellcheck="false"></textarea></label>
+          <label>Received script<textarea id="returned-script-review" rows="7" readonly spellcheck="false"></textarea></label>
+        </div></details>
+        <button id="apply-returned-edits" class="primary" disabled>Apply returned edits</button>
+      </section>
+    </details>
     <section id="offline-install" class="offline-install" aria-labelledby="offline-install-heading" hidden>
       <h2 id="offline-install-heading">Install and use offline</h2>
       <p id="offline-download-status" role="status">Checking saved offline files...</p>
@@ -85,7 +127,7 @@
         <summary>Edit script <span id="word-count"></span></summary>
         <label class="sr-only" for="script-input">Script text</label>
         <textarea id="script-input" rows="9" spellcheck="false" maxlength="200000"></textarea>
-        <div class="row"><button id="apply-script" class="primary">Use this script</button><label class="button secondary" for="import-script">Import document</label><input id="import-script" type="file" accept=".txt,.md,.docx,.pdf,.rtf,.srt,.vtt" hidden></div>
+        <div class="row"><button id="apply-script" class="primary">Use this script</button><button id="send-edits-back" hidden>Send edits back</button><label class="button secondary" for="import-script">Import document</label><input id="import-script" type="file" accept=".txt,.md,.docx,.pdf,.rtf,.srt,.vtt" hidden></div>
         <p id="import-status" class="hint" role="status">TXT, MD, Word DOCX, PDF, RTF, SRT and VTT. Paste from Word or Pages to keep supported fonts and emphasis. Up to 200,000 characters.</p>
         <p class="hint">Scripts and formatting are saved in this browser. Editing stops the microphone. Original colors and page layout are not copied, to keep the script readable.</p>
       </details>
@@ -121,6 +163,6 @@
       </details>
     </div>
   </main>
-  <script type="module" src="./assets/app-RRJNXE37.js"></script>
+  <script type="module" src="./assets/app-66AOLS4X.js"></script>
 </body>
 </html>
