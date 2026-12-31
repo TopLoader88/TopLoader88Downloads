@@ -31,12 +31,19 @@
         <label>Folder<input id="script-folder" type="text" maxlength="80" placeholder="Optional folder name"></label>
       </div>
       <div class="row"><button id="save-library-script">Save draft</button><button id="new-library-script">New script</button><button id="duplicate-library-script">Save as copy</button><button id="undo-script-change" disabled>Undo last script change</button></div>
+      <label for="library-search">Search names, folders and script text</label><input id="library-search" type="search" placeholder="Search local scripts">
+      <label for="library-view">Show</label><select id="library-view"><option value="active">Active scripts</option><option value="archived">Archived scripts</option><option value="trash">Trash</option></select>
       <label for="library-folder-filter">Folder filter</label><select id="library-folder-filter"><option value="">All folders</option></select>
       <label for="saved-scripts">Saved scripts</label><select id="saved-scripts"></select><button id="open-saved-script">Open saved script</button>
+      <div class="row"><button id="archive-library-script">Archive selected</button><button id="trash-library-script">Move selected to Trash</button></div>
       <label for="script-history">Recovery versions for this script</label><select id="script-history"></select><button id="restore-script-version" disabled>Restore selected version</button>
       <details><summary>Sent client copies</summary><ul id="sent-script-copies"></ul></details>
       <p id="library-status" class="hint" role="status">Opening local script library...</p>
       <p class="hint">A recovery version is saved before replacing a script, applying reviewed edits or restoring a version. History stays on this device; clearing site/app data removes it. Download script files for external backups. Storage errors are shown, never silently pruned.</p>
+      <details><summary>Full library backup &amp; restore</summary>
+        <div class="row"><button id="backup-script-library">Download full library backup</button><label class="button secondary" for="import-library-backup">Preview a library backup</label><input id="import-library-backup" type="file" accept=".teleprompter-backup" hidden><button id="confirm-library-restore" disabled>Restore missing scripts</button></div>
+        <p id="backup-library-status" class="hint" role="status">Includes scripts, folders, history, notes, bookmarks, archive/trash and client-copy tracking. Backups are private files, not encrypted. Restore adds only missing script groups and never replaces existing work. Maximum 50 MB.</p>
+      </details>
     </details>
     <details id="script-sharing" class="script-sharing">
       <summary>Share script &amp; review returned edits</summary>
@@ -55,6 +62,8 @@
       <p id="returned-edits-status" class="hint" role="status">Each sent copy is tracked independently. Returned edits must match their saved version. Nothing is applied without your approval.</p>
       <section id="script-review" hidden aria-label="Review received script">
         <p id="changed-settings" class="hint"></p>
+        <p id="returned-comments" class="review-comments"></p>
+        <button id="reconcile-returned-edits" hidden>Reconcile with my newer version</button>
         <label class="review-option"><input id="review-wording-only" type="checkbox">Wording only - keep my fonts, size and reading settings</label>
         <p class="hint">Added words are underlined in green; deleted words are struck through in red. Uncheck any paragraph change you do not want.</p>
         <div id="paragraph-changes"></div>
@@ -64,6 +73,17 @@
         </div></details>
         <button id="apply-returned-edits" class="primary" disabled>Apply returned edits</button>
       </section>
+    </details>
+    <details id="reading-tools">
+      <summary>Bookmarks, stage cues &amp; rehearsal</summary>
+      <label for="bookmark-label">Bookmark name</label><input id="bookmark-label" type="text" maxlength="80" placeholder="For example: Introduction">
+      <label for="bookmark-cue">Non-spoken cue (optional)</label><input id="bookmark-cue" type="text" maxlength="240" placeholder="For example: Pause and look at the camera">
+      <button id="add-bookmark">Bookmark the current reading word</button>
+      <label for="script-bookmarks">Saved bookmarks</label><select id="script-bookmarks"></select><button id="jump-bookmark" disabled>Jump to bookmark</button><button id="remove-bookmark" disabled>Remove selected bookmark</button>
+      <p class="hint">Choose a word in the preview first. Bookmarks follow a unique passage if text moves; changed or ambiguous passages must be re-added. Cues appear beside the script for that passage, never in the words the recognizer follows. Bookmarks/cues stay local and are included in full-library backups.</p>
+      <label for="reading-countdown">Countdown before microphone/scrolling</label><select id="reading-countdown"><option value="0">Off</option><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option></select><button id="reset-rehearsal">Reset rehearsal timer</button>
+      <p id="rehearsal-status" class="hint" role="status">Rehearsal timer ready.</p>
+      <p class="hint">Pause cancels startup and stops the timer. Remaining time is approximate; voice pace is based only on matched words while reading, excluding manual seeks/recovery jumps. No audio or transcript recording is saved.</p>
     </details>
     <section id="offline-install" class="offline-install" aria-labelledby="offline-install-heading" hidden>
       <h2 id="offline-install-heading">Install and use offline</h2>
@@ -110,8 +130,10 @@
         <div id="script-content" class="script-content"></div>
       </div>
       <div class="reading-guide" aria-hidden="true"></div>
+      <p id="stage-cue" class="stage-cue" hidden></p>
+      <p id="countdown-overlay" class="countdown-overlay" role="status" hidden></p>
       <div id="device-information" class="device-information" hidden>
-        <span id="device-progress"></span><span id="device-status" role="status"></span>
+        <span id="device-progress"></span><span id="device-status" role="status"></span><span id="device-rehearsal"></span>
         <p id="device-error" class="error" role="alert" hidden></p>
       </div>
       <div id="device-actions" class="device-actions" role="group" aria-label="Reading controls" hidden>
@@ -127,6 +149,7 @@
         <summary>Edit script <span id="word-count"></span></summary>
         <label class="sr-only" for="script-input">Script text</label>
         <textarea id="script-input" rows="9" spellcheck="false" maxlength="200000"></textarea>
+        <label for="script-review-notes">Review comments / notes to recipient (not spoken)</label><textarea id="script-review-notes" rows="2" maxlength="4000" placeholder="Explain your wording changes or leave instructions here. These notes are included when you prepare a script or reply link/file."></textarea>
         <div class="row"><button id="apply-script" class="primary">Use this script</button><button id="send-edits-back" hidden>Send edits back</button><label class="button secondary" for="import-script">Import document</label><input id="import-script" type="file" accept=".txt,.md,.docx,.pdf,.rtf,.srt,.vtt" hidden></div>
         <p id="import-status" class="hint" role="status">TXT, MD, Word DOCX, PDF, RTF, SRT and VTT. Paste from Word or Pages to keep supported fonts and emphasis. Up to 200,000 characters.</p>
         <p class="hint">Scripts and formatting are saved in this browser. Editing stops the microphone. Original colors and page layout are not copied, to keep the script readable.</p>
@@ -163,6 +186,6 @@
       </details>
     </div>
   </main>
-  <script type="module" src="./assets/app-66AOLS4X.js"></script>
+  <script type="module" src="./assets/app-VOS2QKYD.js"></script>
 </body>
 </html>
