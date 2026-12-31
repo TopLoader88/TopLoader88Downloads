@@ -56,6 +56,7 @@
       <label for="script-history">Recovery versions for this script</label><select id="script-history"></select><button id="restore-script-version" disabled>Restore selected version</button>
       <details><summary>Sent client copies</summary><ul id="sent-script-copies"></ul></details>
       <p id="library-status" class="hint" role="status">Opening local script library...</p>
+      <p class="hint">Each script remembers its reading word for unchanged wording and reopens paused. Press Start to continue, or Back to start to reset. Applying changed wording, importing a script or restoring a version starts at the beginning. Manual scroll offsets are not saved as reading words.</p>
       <p class="hint">A recovery version is saved before replacing a script, applying reviewed edits or restoring a version. History stays on this device; clearing site/app data removes it. Download script files for external backups. Storage errors are shown, never silently pruned.</p>
       <details><summary>Full library backup &amp; restore</summary>
         <div class="row"><button id="backup-script-library">Download full library backup</button><label class="button secondary" for="import-library-backup">Preview a library backup</label><input id="import-library-backup" type="file" accept=".teleprompter-backup" hidden><button id="confirm-library-restore" disabled>Restore missing scripts</button></div>
@@ -176,7 +177,8 @@
         <label class="sr-only" for="script-input">Script text</label>
         <textarea id="script-input" rows="9" spellcheck="false" maxlength="200000"></textarea>
         <label for="script-review-notes">Review comments / notes to recipient (not spoken)</label><textarea id="script-review-notes" rows="2" maxlength="4000" placeholder="Explain your wording changes or leave instructions here. These notes are included when you prepare a script or reply link/file."></textarea>
-        <div class="row"><button id="apply-script" class="primary">Use this script</button><button id="send-edits-back" hidden>Send edits back</button><label class="button secondary" for="import-script">Import document</label><input id="import-script" type="file" accept=".txt,.md,.docx,.pdf,.rtf,.srt,.vtt" hidden></div>
+        <div class="row"><button id="apply-script" class="primary">Use this script</button><button id="send-edits-back" hidden>Send edits back</button><label class="button secondary" for="import-script">Import document</label><input id="import-script" type="file" accept=".txt,.md,.docx,.pdf,.rtf,.srt,.vtt" hidden><button id="download-script-text">Download text</button><button id="preview-script-print">Print script...</button></div>
+        <p id="script-export-status" class="hint" role="status">Text and print exports use the current editor draft only, not review notes, bookmarks, history or client tracking. Printing pauses reading; your saved script is not replaced.</p>
         <p id="import-status" class="hint" role="status">TXT, MD, Word DOCX, PDF, RTF, SRT and VTT. Paste from Word or Pages to keep supported fonts and emphasis. Up to 200,000 characters.</p>
         <p class="hint">Scripts and formatting are saved in this browser. Editing stops the microphone. Original colors and page layout are not copied, to keep the script readable.</p>
       </details>
@@ -212,6 +214,18 @@
       </details>
     </div>
   </main>
-  <script type="module" src="./assets/app-F4PRWD6C.js"></script>
+  <dialog id="print-script-dialog" aria-labelledby="print-preview-heading">
+    <div class="print-controls">
+      <h2 id="print-preview-heading">Print script preview</h2>
+      <p>Only the current draft and its supported formatting are printed. Notes, bookmarks, invite links, history and client tracking are excluded. Your microphone is stopped. Your system print dialog may offer Save as PDF.</p>
+      <p id="print-script-error" class="error" role="alert" hidden></p>
+      <div class="row"><button id="print-script-confirm" class="primary">Print / Save as PDF...</button><button id="close-script-print">Back to editor</button></div>
+    </div>
+    <article class="print-sheet">
+      <h1 id="print-script-title"></h1>
+      <div id="print-script-content"></div>
+    </article>
+  </dialog>
+  <script type="module" src="./assets/app-4NTJYRPC.js"></script>
 </body>
 </html>
