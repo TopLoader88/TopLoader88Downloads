@@ -23,7 +23,24 @@
     <div><h1>Local Teleprompter</h1><p>Your script. Your pace. No cloud required.</p></div>
     <div class="header-actions"><span id="connection" class="badge">Connecting...</span><button id="read-device" class="primary" hidden>Read on this device</button><a id="device-edit" class="button secondary" href="#editor-panel" hidden>Edit script</a><a id="device-settings" class="button secondary" href="#settings-panel" hidden>Settings</a><button id="share-client" hidden>Send client link</button><a id="open-display" class="button secondary" href="./display.html" target="teleprompter-display">Open display</a></div>
   </header>
-  <main id="controls" tabindex="-1">
+  <section id="editor-readonly" class="editor-notice" hidden aria-label="Read-only editor">
+    <p id="editor-readonly-message" role="status"></p><button id="reload-editor">Reload and try editing here</button>
+  </section>
+  <div class="local-save-bar" aria-label="Local save status">
+    <span id="save-status" role="status" aria-live="polite">Opening local storage...</span>
+    <button id="retry-local-save" hidden>Retry local save</button>
+    <button id="download-visible-draft" class="secondary">Download visible draft backup</button>
+  </div>
+  <main id="controls" tabindex="-1" inert>
+    <details id="draft-recovery" hidden>
+      <summary>Recover unfinished drafts</summary>
+      <p id="recovery-draft-status" class="hint" role="status"></p>
+      <label for="recovery-drafts">Available recovery draft</label><select id="recovery-drafts"></select>
+      <div class="row"><button id="recover-draft-copy">Recover as separate script</button><button id="download-recovery-draft">Download recovery draft</button></div>
+      <label class="review-option"><input id="confirm-dismiss-recovery" type="checkbox">I no longer need the selected recovery draft (download it first if unsure).</label>
+      <button id="dismiss-recovery-draft" class="secondary">Dismiss selected recovery draft</button>
+      <p class="hint">Recovery snapshots stay on this device and are not encrypted. A recovery backup contains this draft, notes and bookmarks, not the original script's history or sent-copy tracking. Full-library backups do not include older unfinished recovery drafts: download or recover those separately before clearing app/site data.</p>
+    </details>
     <details id="script-library" class="script-library">
       <summary>Scripts &amp; history</summary>
       <div class="library-fields">
@@ -84,6 +101,15 @@
       <label for="reading-countdown">Countdown before microphone/scrolling</label><select id="reading-countdown"><option value="0">Off</option><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option></select><button id="reset-rehearsal">Reset rehearsal timer</button>
       <p id="rehearsal-status" class="hint" role="status">Rehearsal timer ready.</p>
       <p class="hint">Pause cancels startup and stops the timer. Remaining time is approximate; voice pace is based only on matched words while reading, excluding manual seeks/recovery jumps. No audio or transcript recording is saved.</p>
+    </details>
+    <details id="script-search-panel">
+      <summary>Find in script</summary>
+      <label for="search-script">Literal text or phrase (up to 200 characters)</label><input id="search-script" type="search" maxlength="200" placeholder="Find a passage in the applied script">
+      <label class="review-option"><input id="search-match-case" type="checkbox">Match case</label>
+      <div class="row"><button id="search-previous" disabled>Previous match</button><button id="search-next" disabled>Next match</button><button id="search-jump" disabled>Pause and jump to match</button><button id="search-clear" class="secondary">Clear search</button></div>
+      <p id="search-script-status" class="hint" role="status"></p>
+      <p id="search-draft-warning" class="hint" hidden>Your editor draft differs from the applied script. <button id="search-apply-draft">Apply draft and search again</button> Applying saves a recovery version and pauses reading.</p>
+      <p class="hint">Searching highlights matches without changing playback or the current reading word. Jumping is explicit and pauses reading. Up to the first 1,000 matches are shown.</p>
     </details>
     <section id="offline-install" class="offline-install" aria-labelledby="offline-install-heading" hidden>
       <h2 id="offline-install-heading">Install and use offline</h2>
@@ -186,6 +212,6 @@
       </details>
     </div>
   </main>
-  <script type="module" src="./assets/app-VOS2QKYD.js"></script>
+  <script type="module" src="./assets/app-F4PRWD6C.js"></script>
 </body>
 </html>
