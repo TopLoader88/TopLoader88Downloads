@@ -53,19 +53,21 @@ context around duplicate lines and common retake/start-over hints. With recovery
 on, voice mode keeps listening at the end until Pause; phones still pause when
 locked/backgrounded. Ambiguous duplicate lines need a little more spoken context.
 
-**New in desktop/browser 1.4.0**
+**New in desktop/browser 1.5.0**
 
-- **Full-library backup/restore:** export scripts, folders, recovery history,
-  client tracking, notes, bookmarks, archive and Trash in one private file.
-  Preview restores before confirming; existing scripts are never overwritten.
-- **Smarter returned edits:** reconcile an older reply against its saved original,
-  preserve disjoint local changes and choose explicitly for conflicting paragraphs.
-- **Review comments:** explain wording changes in separate, non-spoken notes.
-- **Bookmarks and stage cues:** jump to saved passages and show non-spoken reminders.
-- **Rehearsal tools:** optional startup countdown, elapsed/remaining time and local
-  reading-pace estimates. Pause cancels startup before microphone capture.
-- **Library management:** search names/folders/text, archive finished work and
-  recover scripts from Trash.
+- **Visible local-save status:** Pending, Saving, Saved or an explicit failure.
+  Retry saves or download the visible draft if storage is full.
+- **Unfinished-draft recovery:** preserve the last journaled wording, notes and
+  unblurred names through immediate reloads. Recover as a separate script or
+  download a recovery backup without replacing the saved original.
+- **Conflicting-tab protection:** one writable editor per browser profile/app
+  origin; other tabs are read-only until the active editor closes and they reload.
+  Local display windows keep working normally.
+- **Find in script:** literal word/phrase search, optional case matching,
+  Previous/Next highlights and an explicit Pause and jump button.
+
+Includes full-library backup/restore, safe older-reply reconciliation, review
+comments, bookmarks/stage cues, rehearsal timing/pace and library archive/Trash.
 
 Includes account-free Send script / Send edits back, highlighted paragraph review,
 wording-only approval, local history/Undo and QR phone handoff. No Tailscale, VPN,
@@ -74,7 +76,9 @@ teleprompter account or live host is required.
 Replies cannot silently overwrite newer wording. Share links privately: anyone
 with the complete link can read the script, and copies cannot be revoked. Scripts,
 history and sharing associations stay on your device, not cloud script storage.
-Download full-library backups before clearing app/browser data. Backup files and
+Download full-library backups before clearing app/browser data. Download or
+recover older unfinished journal drafts separately: full-library backups contain
+committed scripts/history, not those older recovery drafts. Backup files and
 shared links are not encrypted; send/store them privately.
 The experimental Android APK remains 1.1.0; use the browser app for the new features
 on phones. Existing installed browser apps should close all windows and reopen
@@ -103,12 +107,12 @@ Android System WebView (109+). There is no App Store/iPhone IPA download;
 iPhone uses the Home Screen browser app above.
 
 **Windows PC**
-[Download the Windows x64 app (.exe)](https://github.com/TopLoader88/TopLoader88Downloads/releases/download/teleprompter-v1.4.0/LocalTeleprompter-1.4.0-Windows-x64.exe)
+[Download the Windows x64 app (.exe)](https://github.com/TopLoader88/TopLoader88Downloads/releases/download/teleprompter-v1.5.0/LocalTeleprompter-1.5.0-Windows-x64.exe)
 Run the EXE. No Node installation or terminal window is needed.
 
 **Mac**
-[Download for Apple Silicon (.dmg)](https://github.com/TopLoader88/TopLoader88Downloads/releases/download/teleprompter-v1.4.0/LocalTeleprompter-1.4.0-Mac-arm64.dmg)
-or [Download for Intel (.dmg)](https://github.com/TopLoader88/TopLoader88Downloads/releases/download/teleprompter-v1.4.0/LocalTeleprompter-1.4.0-Mac-x64.dmg).
+[Download for Apple Silicon (.dmg)](https://github.com/TopLoader88/TopLoader88Downloads/releases/download/teleprompter-v1.5.0/LocalTeleprompter-1.5.0-Mac-arm64.dmg)
+or [Download for Intel (.dmg)](https://github.com/TopLoader88/TopLoader88Downloads/releases/download/teleprompter-v1.5.0/LocalTeleprompter-1.5.0-Mac-x64.dmg).
 Open the DMG, drag **Local Teleprompter** to **Applications**, then open it.
 
 Desktop downloads are not developer-signed or notarized; the Android APK uses a
@@ -116,7 +120,7 @@ dedicated test-signing key, not Google Play production signing. Application file
 inside the app, not supplied as loose JavaScript or a source checkout.
 Quit the previous desktop version and any older teleprompter server using port 8090
 before opening a new download.
-[Desktop/browser 1.4.0 release notes](https://github.com/TopLoader88/TopLoader88Downloads/releases/tag/teleprompter-v1.4.0).
+[Desktop/browser 1.5.0 release notes](https://github.com/TopLoader88/TopLoader88Downloads/releases/tag/teleprompter-v1.5.0).
 
 ---
 
